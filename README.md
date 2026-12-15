@@ -22,7 +22,8 @@ Live site: [GitHub Pages deployment](https://jiahuanyan123-source.github.io/)
 ## 正在建设的项目方向
 
 - `financial-rag-eval`: 已公开为 `financial-ai-doc-intelligence`。在 3 份合成文档、4 个用例、top-k = 5 的测试集上，source-prior 把干扰行混入率从 35% 降至 5%，用例通过率为 50%；这只代表该测试集上的检索表现。[对照报告](https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/022dc44dc371767865f7d7f2ef9a1e6fb6f380c6/reports/retrieval_comparison.md)。
-- `crypto-quant-lab`: 已公开为 `crypto-quant-freqtrade-lab`，包含策略、历史回测摘要和失败实验。CI 仅检查语法，分窗口验证表尚待填写。
+- 中文检索回归：2 份虚构材料、6 道开发题，最多取 2 行。保留[原始报告](https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/b65685c4850c713e0cd815f6a732d136b5c8662b/reports/zh_eval_report.md)和[发行人筛选报告](https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/b65685c4850c713e0cd815f6a732d136b5c8662b/reports/zh_scoped_report.md)，4/6 到 6/6 仅代表同一批题。
+- `crypto-quant-lab`: 已公开为 `crypto-quant-freqtrade-lab`，包含策略、历史回测摘要和失败实验。CI 检查语法、命令和配置，[固定窗口回测](https://github.com/jiahuanyan123-source/crypto-quant-freqtrade-lab/blob/8cafc60b49d540a8c53c20c68706acf24d6208e6/docs/walk_forward_validation.md)尚无实测结果。
 - `llm-learning-log`: 记录 LLM、Agent、评测、系统工程和开源贡献的学习过程。
 - Open-source contribution log: 记录未来对真实开源项目的 issue、PR、review 和复盘。
 

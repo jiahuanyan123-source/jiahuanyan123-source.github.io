@@ -93,11 +93,10 @@ test("page loads local assets and readable project evidence", async ({ page }, t
   await page.screenshot({ path: testInfo.outputPath("home.png") });
   await page.getByRole("link", { name: "看项目", exact: true }).click();
   await expect(page.locator(".work-card")).toHaveCount(4);
-  await expect(page.locator('[data-category="finance"] .case-note')).toContainText("3 份合成文档、4 个用例");
-  await expect(page.locator('[data-category="finance"] .case-note')).toContainText("50%");
+  await expect(page.locator('[data-category="finance"] .case-note')).toContainText("2 份中文合成文档、6 道题");
+  await expect(page.locator('[data-category="finance"] .case-note')).toContainText("不代表新文档上的准确率");
   await expect(page.locator('[data-category="quant"] .evidence-facts')).toContainText("语法与配置检查");
-  await expect(page.locator('.report-bars')).toContainText("35%");
-  await expect(page.locator('.report-bars')).toContainText("5%");
+  await expect(page.locator('.report-bars strong')).toHaveText(["4/6", "6/6"]);
   await page.screenshot({ path: testInfo.outputPath("projects.png") });
   await page.locator('[data-category="finance"]').screenshot({ path: testInfo.outputPath("financial-project.png") });
   await page.mouse.move(0, 0);
@@ -171,14 +170,31 @@ test("all project dialogs open, close and restore keyboard focus", async ({ page
 test("report links point to pinned sources and bypass the dialog", async ({ page }) => {
   await page.goto("/#work");
   const report = page.getByRole("link", { name: "评测报告", exact: true });
-  await expect(report).toHaveAttribute("href", "https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/6a31981da7380082521a3db609a2212c195bddf4/reports/embedding_dimension_sensitivity.md");
+  const reports = "https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/b65685c4850c713e0cd815f6a732d136b5c8662b/reports";
+  await expect(report).toHaveAttribute("href", reports + "/zh_scoped_report.md");
+  await expect(page.getByRole("link", { name: "查看原始失败题" })).toHaveAttribute("href", reports + "/zh_eval_report.md");
   await page.context().route("https://github.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>Report link test</title>" }));
   const popupPromise = page.waitForEvent("popup");
   await report.click();
   const popup = await popupPromise;
-  await expect(popup).toHaveURL(/\/6a31981da7380082521a3db609a2212c195bddf4\/reports\/embedding_dimension_sensitivity\.md$/);
+  await expect(popup).toHaveURL(reports + "/zh_scoped_report.md");
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await popup.close();
+});
+
+test("journal and investment notes follow page position and support a return trip", async ({ page }) => {
+  await page.goto("/");
+  const current = page.locator('.site-nav [aria-current="location"]');
+  for (const id of ["investing", "journal", "investing"]) {
+    await page.locator(`.site-nav a[href="#${id}"]`).click();
+    await expect(current).toHaveAttribute("href", "#" + id);
+  }
+  await page.getByRole("link", { name: "阅读投资笔记" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("选股标准与研究反思");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole("link", { name: "返回首页" }).click();
+  await expect(page).toHaveURL(/#investing$/);
+  await expect(current).toHaveAttribute("href", "#investing");
 });
 
 test("navigation works at every viewport and text is not clipped", async ({ page }) => {

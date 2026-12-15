@@ -78,7 +78,7 @@
               <button class="filter-button" type="button" data-filter="ai">学习</button>
               <button class="filter-button" type="button" data-filter="creative">创作</button>
             </div>
-            <span class="review-date mono">核对 / <time datetime="2026-09-09">2026.09.09</time></span>
+            <span class="review-date mono">核对 / <time datetime="2026-12-15">2026.12.15</time></span>
             <p class="sr-only" role="status" data-filter-status></p>
           </div>
           <div class="work-grid">
@@ -87,23 +87,23 @@
                 <figure class="work-visual report-visual">
                   <figcaption class="visual-caption"><span class="mono">RETRIEVAL / COMPARISON</span><i data-lucide="scan-text" aria-hidden="true"></i></figcaption>
                   <div class="report-title">让引用，回到正确的文档。</div>
-                  <div class="report-bars" aria-label="干扰行混入率对照，数值越低越好">
-                    <div class="report-row"><span>Token overlap</span><div class="bar-track"><span style="width: 70%"></span></div><strong>35%</strong></div>
-                    <div class="report-row improved"><span>Source prior</span><div class="bar-track"><span style="width: 10%"></span></div><strong>5%</strong></div>
+                  <div class="report-bars" aria-label="中文合成开发集通过题数对照">
+                    <div class="report-row"><span>原检索方法</span><div class="bar-track"><span style="width: 66.67%"></span></div><strong>4/6</strong></div>
+                    <div class="report-row improved"><span>按发行人筛选</span><div class="bar-track"><span style="width: 100%"></span></div><strong>6/6</strong></div>
                   </div>
-                  <div class="visual-bottom mono"><span>干扰行混入率 ↓</span><span>3 DOCS / 4 CASES</span></div>
+                  <div class="visual-bottom mono"><span>开发集通过题数</span><span>2 DOCS / 6 CASES</span></div>
                 </figure>
                 <div class="work-body">
                   <div class="work-meta"><span class="mono">01 / FINANCE × AI</span><span class="status-pill ready">合成样本基线</span></div>
                   <h3>金融文档 RAG 评测<i data-lucide="arrow-up-right" aria-hidden="true"></i></h3>
-                  <p>从检索到引用溯源，搭建可运行、可比较的金融文档评测流程。</p>
-                  <p class="case-note">3 份合成文档、4 个用例，top-k = 5。图示为旧基线，通过率 50%；新版另有非神经哈希检索维度对照。</p>
+                  <p>问甲公司的补助，为什么引用了乙公司的金额？用逐行证据定位误引。</p>
+                  <p class="case-note">2 份中文合成文档、6 道题，含 2 道无答案题，每题最多取 2 行。结果来自同一开发集，不代表新文档上的准确率。</p>
                   <dl class="evidence-facts" aria-label="项目证据状态"><div><dt>代码</dt><dd>公开仓库</dd></div><div><dt>验证</dt><dd>单元测试 + 检索评测</dd></div><div><dt>下一步</dt><dd>扩充评测集</dd></div></dl>
                 </div>
               </a>
               <footer class="work-links" aria-label="金融 RAG 公开证据">
                 <a href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence" target="_blank" rel="noreferrer"><i data-lucide="code" aria-hidden="true"></i>代码</a>
-                <a href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/6a31981da7380082521a3db609a2212c195bddf4/reports/embedding_dimension_sensitivity.md" target="_blank" rel="noreferrer"><i data-lucide="file-chart-column" aria-hidden="true"></i>评测报告</a>
+                <a href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/b65685c4850c713e0cd815f6a732d136b5c8662b/reports/zh_scoped_report.md" target="_blank" rel="noreferrer"><i data-lucide="file-chart-column" aria-hidden="true"></i>评测报告</a>
                 <a href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/actions/workflows/python-checks.yml" target="_blank" rel="noreferrer"><i data-lucide="check-check" aria-hidden="true"></i>检查记录</a>
               </footer>
             </article>
@@ -114,7 +114,7 @@
                   <figcaption class="visual-caption"><span class="mono">FREQTRADE / RESEARCH LAB</span><i data-lucide="terminal" aria-hidden="true"></i></figcaption>
                   <div class="report-title">先验证，再谈策略。</div>
                   <div class="validation-list"><div><span>策略与研究文档</span><span><i data-lucide="check" aria-hidden="true"></i> 已公开</span></div><div><span>语法与配置检查</span><span><i data-lucide="check" aria-hidden="true"></i> CI</span></div><div><span>分窗口验证结果</span><span class="pending">待补充</span></div></div>
-                  <div class="visual-bottom mono"><span>WALK-FORWARD</span><span>PENDING</span></div>
+                  <div class="visual-bottom mono"><span>FIXED WINDOWS</span><span>PENDING</span></div>
                 </figure>
                 <div class="work-body">
                   <div class="work-meta"><span class="mono">02 / QUANT RESEARCH</span><span class="status-pill building">待补验证</span></div>
@@ -127,7 +127,7 @@
               <footer class="work-links" aria-label="量化研究公开证据">
                 <a href="https://github.com/jiahuanyan123-source/crypto-quant-freqtrade-lab" target="_blank" rel="noreferrer"><i data-lucide="code" aria-hidden="true"></i>代码</a>
                 <a href="https://github.com/jiahuanyan123-source/crypto-quant-freqtrade-lab/blob/f9d1c1be80bba41c2db59fdb89f42601022e092d/docs/results_summary.md" target="_blank" rel="noreferrer"><i data-lucide="file-chart-column" aria-hidden="true"></i>历史摘要</a>
-                <a href="https://github.com/jiahuanyan123-source/crypto-quant-freqtrade-lab/blob/350b50a80a770f6014a830538e5b2b73f04d60c6/docs/walk_forward_validation.md" target="_blank" rel="noreferrer"><i data-lucide="clipboard-list" aria-hidden="true"></i>待验证计划</a>
+                <a href="https://github.com/jiahuanyan123-source/crypto-quant-freqtrade-lab/blob/8cafc60b49d540a8c53c20c68706acf24d6208e6/docs/walk_forward_validation.md" target="_blank" rel="noreferrer"><i data-lucide="clipboard-list" aria-hidden="true"></i>待验证计划</a>
               </footer>
             </article>
 
@@ -256,7 +256,7 @@
           <div class="method-intro"><p class="section-kicker">02 / IN PROGRESS</p><h2 id="build-title">下一步，<br>把问题做深。</h2><p>当前优先：金融 RAG 评测。<br>先扩充测试集，再比较检索方法。</p><a class="text-link" href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence" target="_blank" rel="noreferrer">查看当前基线<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
           <div class="track-list" aria-label="正在建设的项目">
             <article class="track-card"><span class="track-index mono">01</span><div><div class="track-head"><h3>金融 RAG 评测</h3><span class="status-pill ready">优先推进</span></div><p>加入更多发行人、名称歧义和无答案问题，冻结测试集后对照 embedding 检索。</p><p class="track-next"><span class="mono">NEXT</span> 扩充并冻结评测集</p></div></article>
-            <article class="track-card"><span class="track-index mono">02</span><div><div class="track-head"><h3>量化研究验证</h3><span class="status-pill building">待验证</span></div><p>补全分窗口回测结果、精确运行命令与失败说明。</p><p class="track-next"><span class="mono">NEXT</span> Walk-forward 验证摘要</p></div></article>
+            <article class="track-card"><span class="track-index mono">02</span><div><div class="track-head"><h3>量化研究验证</h3><span class="status-pill building">待验证</span></div><p>核对两组行情的覆盖范围，记录实际回测区间和缺失情况。</p><p class="track-next"><span class="mono">NEXT</span> 固定窗口回测记录</p></div></article>
             <article class="track-card"><span class="track-index mono">03</span><div><div class="track-head"><h3>AI 学习与开源协作</h3><span class="status-pill planned">计划中</span></div><p>分别建立学习日志与开源贡献记录，关联代码、论文、issue 和 PR。</p><p class="track-next"><span class="mono">NEXT</span> 第一篇实验笔记与外部贡献记录</p></div></article>
           </div>
         </div>
@@ -266,6 +266,7 @@
         <div class="section-inner journal-layout">
           <div class="journal-intro"><p class="section-kicker">03 / FIELD NOTES</p><h2 id="journal-title">沿途记录<span class="accent">.</span></h2><p>发布、验证，以及修正方向的时刻。</p></div>
           <div class="timeline" aria-label="近期记录">
+            <article class="timeline-item"><time class="mono" datetime="2026-12-15">2026.12.15</time><div><h3>两道失败题，暴露了跨公司误引</h3><p>两份虚构披露里，只有乙公司提到政府补助。检索甲公司时却返回了乙公司的金额。保留原始失败记录，再对照加入发行人筛选后的结果。</p><a class="text-link" href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/b65685c4850c713e0cd815f6a732d136b5c8662b/reports/zh_eval_report.md" target="_blank" rel="noreferrer">查看原始失败题<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></article>
             <article class="timeline-item"><time class="mono" datetime="2026-11-20">2026.11.20</time><div><h3>加入检索敏感性评测与文档比对演示</h3><p>在合成文档上比较非神经哈希检索的维度影响，并用虚构文本展示版本差异。</p><a class="text-link" href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/6a31981da7380082521a3db609a2212c195bddf4/docs/document_version_review_demo.md" target="_blank" rel="noreferrer">查看文档比对演示<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></article>
             <article class="timeline-item"><time class="mono" datetime="2026-09-09">2026.09.09</time><div><h3>重新出发，从核对项目开始</h3><p>梳理公开代码与评测报告，补充样本范围和验证限制，为作品集加入自动化交互检查。</p><a class="text-link" href="https://github.com/jiahuanyan123-source/jiahuanyan123-source.github.io/actions/workflows/portfolio-checks.yml" target="_blank" rel="noreferrer">作品集检查记录<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></article>
             <article class="timeline-item"><time class="mono" datetime="2026-06">2026.06</time><div><h3>金融文档检索，有了可比较的基线</h3><p>首次公开 token-overlap 与 source-prior 的检索对照报告。</p><a class="text-link" href="https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence/blob/022dc44dc371767865f7d7f2ef9a1e6fb6f380c6/reports/retrieval_comparison.md" target="_blank" rel="noreferrer">阅读检索对照<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></article>
@@ -295,7 +296,7 @@
     </dialog>
     <footer class="site-footer"><div class="section-inner footer-inner"><p><span class="footer-mark">NQ.</span> © 2026 宁谦</p><span class="footer-note mono">LEARNING IN PUBLIC</span><a class="text-link" href="#top" aria-label="回到顶部">回到顶部<i data-lucide="arrow-up" aria-hidden="true"></i></a></div></footer>
     <script src="assets/vendor/lucide.min.js"></script>
-    <script src="script.js?v=20261120-evidence"></script>
+    <script src="script.js?v=20261215-issuer"></script>
   </body>
 </html>
 

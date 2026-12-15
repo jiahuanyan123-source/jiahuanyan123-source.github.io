@@ -18,12 +18,12 @@ const caseStudies = {
     focus: "金融文档 RAG、引用溯源、确定性评测",
     year: "2026",
     points: [
-      "公开 repo 已包含合成单文档/多文档样本、eval-rag CLI、Markdown/JSON 报告和 GitHub Actions。",
-      "报告范围：3 份合成文档、4 个用例、top-k = 5。source-prior 的 line recall@k 为 87.50%，干扰行混入率为 5.00%，用例通过率为 50.00%。",
-      "新版公开了非神经哈希检索对照。同一小样本上，不同维度的通过率从 0% 到 100%，结果对参数敏感。",
-      "仓库还提供使用虚构文本的文档版本比对演示。检索评测不证明实际业务、神经向量检索或信用判断质量。"
+      "问甲公司的补助，却检索到乙公司的金额。两份中文合成材料、6 道题，每题最多取 2 行，原方法有 2 道题混入了另一家公司的证据。",
+      "问题只点名一家发行人时，先按文档中的发行人信息筛选，再检索具体事项。同一组题从 4/6 到 6/6，两道无答案题均未返回证据。这是开发集回归测试，不代表新文档上的准确率。",
+      "独立的英文基线为 3 份合成文档、4 道题，每题最多取 5 行。原检索方法的行召回率为 87.50%，通过率为 50.00%。非神经哈希检索的通过率随维度从 0% 到 100% 不等。",
+      "另有财务单位换算测试与文档版本比对演示。检索评测不能证明生成答案或信用判断的质量。"
     ],
-    next: "扩充发行人、中文和无答案样例；在固定样本和指标下比较检索方法。",
+    next: "用未参与调试的新样本，测试发行人简称、同名主体和跨公司比较。",
     link: "https://github.com/jiahuanyan123-source/financial-ai-doc-intelligence",
     linkText: "查看 financial-ai-doc-intelligence"
   },
@@ -36,7 +36,7 @@ const caseStudies = {
     year: "2026",
     points: [
       "已公开策略代码和固定窗口回测入口。CI 检查语法、命令与配置，不验证策略运行或回测质量。",
-      "包含 README、结果摘要、策略代码、Moonshot radar 和失败策略记录。",
+      "数据准备命令已覆盖 ETH 和 BTC 参考行情，并预留 600 根 4 小时预热数据。实际可用区间仍需核实。",
       "分窗口验证表仍为 pending，历史摘要不等于已完成独立复现或样本外验证。"
     ],
     next: "按公开配置实际运行固定窗口回测，记录数据覆盖、命令和结果；目前不将分段回测视为独立样本外验证。",
@@ -113,9 +113,16 @@ function updateScrollState() {
   const scrollable = root.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
   let activeLink = null;
+  let nearestTop = -Infinity;
   navLinks.forEach((link) => {
     const section = document.querySelector(link.getAttribute("href"));
-    if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.36) activeLink = link;
+    if (!section) return;
+    const top = section.getBoundingClientRect().top;
+    // Navigation order differs from document order for the journal and investing notes.
+    if (top <= window.innerHeight * 0.36 && top > nearestTop) {
+      nearestTop = top;
+      activeLink = link;
+    }
   });
   // The last section can be too short to reach the usual active-link threshold.
   if (scrollable > 0 && window.scrollY >= scrollable - 2) activeLink = navLinks[navLinks.length - 1];
